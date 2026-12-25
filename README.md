@@ -13,6 +13,8 @@
 
 青凪渔港的原始构建材料也保存在 [`source/aonagi/`](./source/aonagi/)：包括 `src/` 模块、`build.mjs`、`package.json` 和锁定文件。构建脚本会把模块打包成仓库根目录的单文件 HTML。
 
+九龙页面是单文件源码，没有额外的 JavaScript 构建工程；完整源码同时保存在 [`source/kowloon/雨巷九龍.html`](./source/kowloon/雨巷九龍.html)，与根目录页面逐字节一致。
+
 ## 预览图
 
 | 文件 | 说明 |
