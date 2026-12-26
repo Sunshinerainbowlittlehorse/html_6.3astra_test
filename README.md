@@ -1,56 +1,37 @@
 # HTML 6.3 Astra Test
 
-两个可离线打开的单文件 WebGL 场景页面，源码保存在仓库根目录，图片用于展示不同视角与渲染状态。
+两个单文件的 WebGL 小场景，下载下来用浏览器打开就能看，不用联网，也不用装任何东西。样式和脚本都内嵌在 HTML 里，单个文件拷走也能跑。
 
-## 页面
+## 雨巷九龍
 
-| 文件 | 场景 | 打开方式 |
-| --- | --- | --- |
-| [`雨巷九龍_codex_gpt6.3astra.html`](./雨巷九龍_codex_gpt6.3astra.html) | 雨夜九龍街景，可拖曳环视、滚轮缩放，并提供雨声、机位、暂停和视角重置控制 | 直接用现代浏览器打开 |
-| [`青凪渔港_codex_gpt6.3astra.html`](./青凪渔港_codex_gpt6.3astra.html) | 青凪漁港微缩场景，包含港口、渔船、村落、海面、水下剖面和天气动画 | 直接用现代浏览器打开 |
+![雨巷九龍](wide.jpg)
 
-两个页面都把运行所需的 JavaScript 和样式内嵌在 HTML 中，适合离线预览；青凪页面内还保留了 Three.js 的许可证声明。
+雨夜的九龍街景，霓虹灯、拉面摊、撑红伞的人，还有一辆停在路边的出租车。拖动可以环视，滚轮缩放，页面里还有雨声、机位、暂停和重置视角几个按钮。
 
-青凪渔港的原始构建材料也保存在 [`source/aonagi/`](./source/aonagi/)：包括 `src/` 模块、`build.mjs`、`package.json` 和锁定文件。构建脚本会把模块打包成仓库根目录的单文件 HTML。
+文件：[`雨巷九龍_codex_gpt6.3astra_单轮在最后.html`](./雨巷九龍_codex_gpt6.3astra_单轮在最后.html)
 
-九龙页面是单文件源码，没有额外的 JavaScript 构建工程；完整源码同时保存在 [`source/kowloon/雨巷九龍.html`](./source/kowloon/雨巷九龍.html)，与根目录页面逐字节一致。
+另外两张截图也在根目录：`vertical.jpg` 是竖版构图，`nobloom.jpg` 是关掉泛光效果的样子，可以对照着看。
 
-## 预览图
+## 青凪渔港
 
-| 文件 | 说明 |
-| --- | --- |
-| [`aonagi-release.png`](./aonagi-release.png) | 青凪渔港发布视角 |
-| [`aonagi-roost.png`](./aonagi-roost.png) | 青凪渔港高处视角 |
-| [`aonagi-zoom.png`](./aonagi-zoom.png) | 青凪渔港近景视角 |
-| [`nobloom.jpg`](./nobloom.jpg) | 无泛光效果对比图 |
-| [`vertical.jpg`](./vertical.jpg) | 竖向构图 |
-| [`wide.jpg`](./wide.jpg) | 横向构图 |
+![青凪渔港](aonagi-release.png)
 
-![青凪渔港发布视角](./aonagi-release.png)
+一个微缩的渔港：码头、渔船、红白灯塔，山坡上还有个小村子。海面下面做了剖面，把视角压低到水面附近，能看到小鱼、海草和锚链。拖动旋转、滚轮缩放，双击回到全景。稍微等一会儿，灯塔会开始闪光，雨势变弱的时候还会出现彩虹。
 
-![青凪渔港近景](./aonagi-zoom.png)
+文件：[`青凪渔港_codex_gpt6.3astra_单轮在最后.html`](./青凪渔港_codex_gpt6.3astra_单轮在最后.html)
 
-![横向构图](./wide.jpg)
+`aonagi-roost.png` 和 `aonagi-zoom.png` 是另外两个视角的截图。
 
-## 使用方式
+## 怎么打开
 
-1. 克隆仓库或下载源码。
-2. 用现代浏览器直接打开任一 `.html` 文件。
-3. 在画布上拖动旋转视角，使用滚轮缩放；页面内的按钮按各自的无障碍标签操作。
+克隆仓库，或者直接把想要的那个 HTML 下载下来，用现代浏览器打开就行。需要浏览器支持 WebGL，建议开着硬件加速，画面会流畅一些。如果浏览器对 `file:///` 页面有限制，在目录里起个静态文件服务器再访问也可以。
 
-浏览器需要支持 Canvas、WebGL 和现代 JavaScript。页面不依赖网络请求；若浏览器限制 `file:///` 页面，可在项目目录启动任意静态文件服务器后访问。
+## 源码
 
-## 文件完整性
+青凪渔港的源码在 [`source/aonagi/`](./source/aonagi/)，是几个 JS 模块加一个构建脚本，跑 `npm ci && npm run build` 就能重新打包出单文件 HTML，细节看那个目录自己的 README。
 
-已核对桌面原始文件与仓库副本的 SHA-256：
-
-```text
-雨巷九龍_codex_gpt6.3astra.html  21c499d2e2b52b74442e0d4c47d182ca39d6ffdfd710e9dc39c08d3067764be3
-青凪渔港_codex_gpt6.3astra.html  392dbf5a3184c37ea3ab2192c876120f6da7b560f48b127fef5b00b9d6735e53
-```
-
-青凪渔港页面在临时目录中还找到一个同 SHA-256 的验证副本；雨巷九龍页面没有找到其他完全匹配的临时副本。
+雨巷九龍没有构建工程，本身就是单文件，源码副本放在 [`source/kowloon/雨巷九龍.html`](./source/kowloon/雨巷九龍.html)。
 
 ## 许可证
 
-本仓库使用 [MIT + No Capture License 1.1（MITNC-1.1）](https://github.com/the-shop/mitnc#mit--no-capture-license-mitnc-11)，完整文本见 [`LICENSE`](./LICENSE)。该许可证的 SPDX 标识为 `LicenseRef-MITNC-1.1`。仓库中的第三方内容仍受其各自许可证约束。
+[MIT + No Capture License 1.1（MITNC-1.1）](./LICENSE)，仓库里用到的第三方内容（比如青凪页面内嵌的 Three.js）按各自的许可证来。
